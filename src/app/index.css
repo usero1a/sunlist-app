@@ -1,0 +1,10 @@
+#navbar {
+  background-color: white;
+  padding: 2vh;
+}
+
+#thenav {
+  border-width: 0.05vh !important;
+  border-color: lightgray !important;
+  border-style: solid !important;
+}
