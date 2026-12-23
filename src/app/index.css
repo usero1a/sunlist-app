@@ -8,3 +8,29 @@
   border-color: lightgray !important;
   border-style: solid !important;
 }
+
+#logo {
+  height: 4vh;
+  width: 20vh;
+}
+
+#button1 {
+  font-size: 1.2vh;
+  height: 4vh;
+  width: 7vh;
+}
+
+#button2 {
+  height: 4vh;
+  font-size: 1.2vh;
+  width: 7vh;
+}
+
+#landing {
+  text-align: center;
+  padding: 12vh;
+}
+
+#title {
+  font-size: 8vh;
+}
