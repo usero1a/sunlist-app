@@ -11,3 +11,31 @@
     border-width: 2px;
     padding: 1vh
 }
+
+#createlist {
+    width: 26vh;
+    text-align: center;
+}
+
+#buffer {
+    height: 28vh;
+}
+
+#home {
+    text-align: center;
+}
+
+#title {
+    font-size: 7vh;
+    font-weight: 600;
+
+}
+
+#listhome {
+    height: 15vh;
+}
+
+#listgrouphome {
+    width: 100%;
+    overflow-y: scroll;
+}
