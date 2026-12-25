@@ -9,10 +9,16 @@ import { createClient } from '@supabase/supabase-js';
 
 
 function Dash() {
+    const supabase = createClient(
+      process.env.NEXT_PUBLIC_SUPABASE_URL,
+      process.env.NEXT_PUBLIC_SUPABASE_KEY
+    );
+
     const [email, setEmail] = useState("")
     const [userid, setUserId] = useState()
     const [firstname, setFirst] = useState("")
     const [lastname, setLast] = useState('')
+    const [list, setLists] = useState([])
     const [onhome, setOnHome] = useState(true)
     const [loading, setLoading] = useState(true)
 
@@ -24,6 +30,23 @@ function Dash() {
 
     }, [])
 
+    async function DisplayLists() {
+        const {data, error} = await supabase
+        .from('lists')
+        .select('*')
+        .eq('userid', userid)
+        setLists(data)
+          if (error) {
+            console.log(error)
+          }
+          console.log(list)
+        
+    }
+
+    useEffect(() => {
+        DisplayLists()
+    }, [])
+
 
 
   return (
@@ -33,11 +56,12 @@ function Dash() {
             <Col id="sidebar" md={2}>
                 <h2>Lists</h2>
                 <Button variant="warning" id="createlist"> ➕ Create new list </Button>
+                <Button id="upcoming"> 🔔 Upcoming </Button>
                 
             </Col>
                 
                 <Col>
-                <Container>
+                 <Container>
                     <Col>
                     <Row id="buffer">
 
@@ -45,26 +69,22 @@ function Dash() {
                     <Row id="home">
                 <h1 id="title"> 👋 Hello, {firstname} {lastname}!</h1>
                 </Row>
-                <Row>
+                 <Row>
+
                     <>
+                    {list.map((item) =>
                     <Col id='listgrouphome'>
                     <Card id="listhome">
-                        <h1> I am a Card</h1>
+                        <h2> {item.listemoji} {item.listname}</h2>
                     </Card>
                     </Col>
+                        )
+                          }
                     </>
 
-                    <>
-                    <Col>
-                    <Card id="listhome">
-                        <h1> I am a Card</h1>
-                    </Card>
-                    </Col>
-                    </>
+                 </Row>
 
-                </Row>
-
-                </Col>
+                 </Col>
                 </Container>
                 </Col>
             </Row>

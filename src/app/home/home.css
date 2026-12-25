@@ -17,6 +17,17 @@
     text-align: center;
 }
 
+#upcoming {
+    width: 26vh;
+    text-align: center;
+    margin-top: 1.3vh;
+    color: black;
+    background-color: white;
+    border-width: 0;
+    text-align: left;
+}
+
+
 #buffer {
     height: 28vh;
 }
@@ -33,6 +44,12 @@
 
 #listhome {
     height: 15vh;
+    padding: 5px;
+}
+
+#listhome:hover {
+    background-color: lightgray;
+    cursor: pointer;
 }
 
 #listgrouphome {
